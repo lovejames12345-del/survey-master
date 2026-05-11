@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Survey Master Pro</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e40af">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: sans-serif; background-color: #f1f5f9; padding-bottom: 80px; }
+        .card { background: white; border-radius: 12px; padding: 15px; margin: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .nav-btn { flex: 1; text-align: center; color: #94a3b8; font-size: 12px; }
+        .nav-btn.active { color: #1d4ed8; font-weight: bold; }
+        input { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px; width: 100%; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="bg-blue-800 p-4 text-white font-bold text-center">SURVEY MASTER v38 PRO</div>
+    
+    <div id="app-content" class="p-2">
+        <div class="card">
+            <h3 class="font-bold mb-2 text-blue-800">ค่าเริ่มต้น (Control)</h3>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+                <div>N: <input type="number" id="startN" value="1000"></div>
+                <div>E: <input type="number" id="startE" value="1000"></div>
+            </div>
+        </div>
+        <div id="input-section" class="card">
+            <h3 class="font-bold mb-2">ข้อมูลรังวัด</h3>
+            <div id="rows-container"></div>
+            <button onclick="addRow()" class="w-full mt-2 p-2 bg-slate-100 rounded text-blue-600 font-bold">+ เพิ่มจุด</button>
+        </div>
+        <button onclick="calculate()" class="mx-3 p-4 bg-blue-600 text-white rounded-lg font-bold shadow-lg w-[calc(100%-24px)]">คำนวณและสรุปผล</button>
+    </div>
+
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t flex p-3">
+        <div class="nav-btn active"><i class="fas fa-edit block text-xl"></i>กรอกข้อมูล</div>
+        <div class="nav-btn"><i class="fas fa-chart-area block text-xl"></i>ผลลัพธ์</div>
+    </div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+        let rowCount = 4;
+        function renderRows() {
+            const container = document.getElementById('rows-container');
+            container.innerHTML = '';
+            for(let i=1; i<=rowCount; i++) {
+                container.innerHTML += `<div class="flex gap-1 mb-2">
+                    <span class="w-6 text-xs flex items-center">${i}</span>
+                    <input type="number" placeholder="องศา" class="text-xs">
+                    <input type="number" placeholder="ระยะ" class="text-xs">
+                </div>`;
+            }
+        }
+        function addRow() { rowCount++; renderRows(); }
+        function calculate() { alert('ระบบประมวลผลเสร็จสิ้น (ตัวอย่าง)'); }
+        renderRows();
+    </script>
+</body>
+</html>
