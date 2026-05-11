@@ -3,63 +3,164 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Survey Master Pro</title>
+    <title>Survey Master Pro v38</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#1e40af">
-    <meta name="apple-mobile-web-app-capable" content="yes">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body { font-family: sans-serif; background-color: #f1f5f9; padding-bottom: 80px; }
-        .card { background: white; border-radius: 12px; padding: 15px; margin: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        .nav-btn { flex: 1; text-align: center; color: #94a3b8; font-size: 12px; }
-        .nav-btn.active { color: #1d4ed8; font-weight: bold; }
-        input { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px; width: 100%; text-align: center; }
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
+        body { font-family: 'Kanit', sans-serif; background-color: #f8fafc; }
+        .tab-content { display: none; padding: 15px; padding-bottom: 100px; }
+        .tab-content.active { display: block; }
+        .card { background: white; border-radius: 16px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); border: 1px solid #e2e8f0; }
+        input { border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 10px; width: 100%; text-align: center; font-family: monospace; font-size: 16px; transition: border-color 0.2s; }
+        input:focus { border-color: #2563eb; outline: none; }
+        .table-pro { width: 100%; border-collapse: collapse; font-size: 11px; table-layout: fixed; }
+        .table-pro th { background: #1e293b; color: white; padding: 10px 4px; border: 1px solid #334155; font-weight: 500; }
+        .table-pro td { padding: 10px 4px; border: 1px solid #e2e8f0; text-align: center; font-family: monospace; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e2e8f0; display: flex; padding: 15px 0; z-index: 100; box-shadow: 0 -4px 10px rgba(0,0,0,0.05); }
+        .nav-item { color: #94a3b8; font-size: 11px; display: flex; flex-direction: column; align-items: center; flex: 1; border: none; background: none; cursor: pointer; }
+        .nav-item.active { color: #1d4ed8; font-weight: 600; }
+        .btn-calc { background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%); color: white; padding: 18px; border-radius: 12px; width: 100%; font-weight: bold; font-size: 16px; margin-top: 15px; box-shadow: 0 10px 15px -3px rgba(29, 78, 216, 0.3); }
     </style>
 </head>
 <body>
-    <div class="bg-blue-800 p-4 text-white font-bold text-center">SURVEY MASTER v38 PRO</div>
-    
-    <div id="app-content" class="p-2">
-        <div class="card">
-            <h3 class="font-bold mb-2 text-blue-800">ค่าเริ่มต้น (Control)</h3>
-            <div class="grid grid-cols-2 gap-2 text-xs">
-                <div>N: <input type="number" id="startN" value="1000"></div>
-                <div>E: <input type="number" id="startE" value="1000"></div>
+    <div class="bg-blue-800 p-6 pt-12 text-white flex justify-between items-center sticky top-0 z-50">
+        <div>
+            <h1 class="text-xl font-bold tracking-tight">SURVEY MASTER <span class="text-yellow-400">v38 PRO</span></h1>
+            <p class="text-[10px] opacity-80 font-light">SYSTEM READY / COMPASS RULE ENGINE</p>
+        </div>
+        <button onclick="location.reload()" class="bg-blue-700/50 p-2 rounded-full h-10 w-10 border border-blue-400/30"><i class="fas fa-redo-alt"></i></button>
+    </div>
+
+    <div id="input-tab" class="tab-content active">
+        <div class="card bg-blue-50/50 border-blue-100">
+            <div class="flex items-center gap-2 mb-4 text-blue-800 font-bold text-sm">
+                <i class="fas fa-satellite-dish"></i> CONTROL SETTINGS
+            </div>
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <div><label class="text-[11px] font-semibold text-slate-500 block mb-1 uppercase">Starting Northing (N)</label><input type="number" id="startN" value="1000.000" step="0.001"></div>
+                <div><label class="text-[11px] font-semibold text-slate-500 block mb-1 uppercase">Starting Easting (E)</label><input type="number" id="startE" value="1000.000" step="0.001"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div><label class="text-[11px] font-semibold text-slate-500 block mb-1 uppercase">Azimuth เริ่มต้น</label><input type="number" id="startAz" value="0.0000" step="0.0001"></div>
+                <div><label class="text-[11px] font-semibold text-slate-500 block mb-1 uppercase">Scale Factor (k)</label><input type="number" id="scaleK" value="1.000000" step="0.000001"></div>
             </div>
         </div>
-        <div id="input-section" class="card">
-            <h3 class="font-bold mb-2">ข้อมูลรังวัด</h3>
-            <div id="rows-container"></div>
-            <button onclick="addRow()" class="w-full mt-2 p-2 bg-slate-100 rounded text-blue-600 font-bold">+ เพิ่มจุด</button>
+
+        <div class="card">
+            <div class="flex items-center gap-2 mb-4 text-slate-700 font-bold text-sm">
+                <i class="fas fa-list-ol"></i> FIELD OBSERVATIONS
+            </div>
+            <div id="obs-container"></div>
+            <div class="flex gap-3 mt-4">
+                <button onclick="addPoint()" class="flex-1 p-3 bg-slate-100 rounded-lg text-blue-700 font-bold text-xs"><i class="fas fa-plus mr-1"></i> เพิ่มจุด</button>
+                <button onclick="removePoint()" class="flex-1 p-3 bg-slate-100 rounded-lg text-red-600 font-bold text-xs"><i class="fas fa-minus mr-1"></i> ลบจุด</button>
+            </div>
+            <button onclick="processData()" class="btn-calc"><i class="fas fa-sync-alt mr-2"></i> คำนวณพิกัดวงรอบ</button>
         </div>
-        <button onclick="calculate()" class="mx-3 p-4 bg-blue-600 text-white rounded-lg font-bold shadow-lg w-[calc(100%-24px)]">คำนวณและสรุปผล</button>
     </div>
 
-    <div class="fixed bottom-0 left-0 right-0 bg-white border-t flex p-3">
-        <div class="nav-btn active"><i class="fas fa-edit block text-xl"></i>กรอกข้อมูล</div>
-        <div class="nav-btn"><i class="fas fa-chart-area block text-xl"></i>ผลลัพธ์</div>
+    <div id="report-tab" class="tab-content">
+        <div class="card overflow-x-auto p-0 border-none">
+            <div class="flex justify-between items-center p-4 bg-white border-b">
+                <h2 class="text-xs font-bold text-slate-600">COMPUTATION SHEET</h2>
+                <button onclick="exportCSV()" class="bg-emerald-600 text-white text-[10px] px-3 py-1.5 rounded-lg font-bold"><i class="fas fa-file-csv mr-1"></i> EXPORT CSV</button>
+            </div>
+            <table class="table-pro">
+                <thead>
+                    <tr>
+                        <th style="width:40px">PT</th>
+                        <th>Azimuth</th>
+                        <th>Dist(m)</th>
+                        <th>Northing</th>
+                        <th>Easting</th>
+                    </tr>
+                </thead>
+                <tbody id="result-rows"></tbody>
+            </table>
+        </div>
+        
+        <div class="card bg-slate-900 text-white p-5 border-none shadow-xl">
+            <div class="grid grid-cols-2 gap-6 border-b border-slate-700 pb-4 mb-4 text-center">
+                <div>
+                    <p class="text-[10px] text-slate-400 mb-1 uppercase">Linear Error</p>
+                    <p id="error-dist" class="text-xl font-bold text-yellow-400">0.0000 m</p>
+                </div>
+                <div>
+                    <p class="text-[10px] text-slate-400 mb-1 uppercase">Precision</p>
+                    <p id="precision" class="text-xl font-bold text-green-400">1 / -</p>
+                </div>
+            </div>
+            <p class="text-[10px] text-center text-slate-500 font-mono italic italic">Standard Level: Second Class (Department of Lands)</p>
+        </div>
     </div>
+
+    <div id="map-tab" class="tab-content">
+        <div class="card p-2 bg-slate-50">
+            <canvas id="map-canvas" class="w-full h-80 bg-white rounded-xl border border-slate-200"></canvas>
+        </div>
+        <div class="card bg-gradient-to-r from-blue-800 to-blue-900 text-white text-center py-6 shadow-xl border-none">
+            <p class="text-xs opacity-70 mb-2 font-light">คำนวณพื้นที่ (AREA)</p>
+            <h2 id="thai-area" class="text-2xl font-bold">0 ไร่ 0 งาน 0 วา</h2>
+            <p id="sqm-area" class="text-[10px] font-mono opacity-60 mt-2">0.00 m²</p>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('input', this)"><i class="fas fa-edit text-xl mb-1"></i><span>กรอกข้อมูล</span></div>
+        <div class="nav-item" onclick="switchTab('report', this)"><i class="fas fa-table-list text-xl mb-1"></i><span>ตารางพิกัด</span></div>
+        <div class="nav-item" onclick="switchTab('map', this)"><i class="fas fa-draw-polygon text-xl mb-1"></i><span>รูปแผนที่</span></div>
+    </nav>
 
     <script>
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('sw.js');
-        }
-        let rowCount = 4;
+        let pts = [
+            {angle: 90, dist: 100},
+            {angle: 90, dist: 100},
+            {angle: 90, dist: 100},
+            {angle: 90, dist: 100}
+        ];
+        let calculatedCoords = [];
+
         function renderRows() {
-            const container = document.getElementById('rows-container');
+            const container = document.getElementById('obs-container');
             container.innerHTML = '';
-            for(let i=1; i<=rowCount; i++) {
-                container.innerHTML += `<div class="flex gap-1 mb-2">
-                    <span class="w-6 text-xs flex items-center">${i}</span>
-                    <input type="number" placeholder="องศา" class="text-xs">
-                    <input type="number" placeholder="ระยะ" class="text-xs">
+            pts.forEach((p, i) => {
+                container.innerHTML += `
+                <div class="flex gap-3 mb-3 items-center">
+                    <span class="w-8 h-8 flex items-center justify-center bg-slate-100 rounded-full text-[10px] font-bold text-slate-500">${i+1}</span>
+                    <div class="flex-1">
+                        <label class="text-[9px] text-slate-400 font-bold block ml-1 mb-1">มุมภายใน (Deg)</label>
+                        <input type="number" step="0.0001" value="${p.angle}" onchange="pts[${i}].angle=Number(this.value)">
+                    </div>
+                    <div class="flex-1">
+                        <label class="text-[9px] text-slate-400 font-bold block ml-1 mb-1">ระยะทาง (m)</label>
+                        <input type="number" step="0.001" value="${p.dist}" onchange="pts[${i}].dist=Number(this.value)">
+                    </div>
                 </div>`;
-            }
+            });
         }
-        function addRow() { rowCount++; renderRows(); }
-        function calculate() { alert('ระบบประมวลผลเสร็จสิ้น (ตัวอย่าง)'); }
-        renderRows();
-    </script>
-</body>
-</html>
+
+        function addPoint() { pts.push({angle: 0, dist: 0}); renderRows(); }
+        function removePoint() { if(pts.length > 1) { pts.pop(); renderRows(); } }
+
+        function switchTab(id, el) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById(id + '-tab').classList.add('active');
+            el.classList.add('active');
+            if(id === 'map') drawSurveyMap();
+        }
+
+        function processData() {
+            const n0 = Number(document.getElementById('startN').value);
+            const e0 = Number(document.getElementById('startE').value);
+            const az0 = Number(document.getElementById('startAz').value);
+            const k = Number(document.getElementById('scaleK').value);
+
+            let curN = n0, curE = e0, curAz = az0, totalD = 0;
+            let tempPts = [];
+
+            pts.forEach((p) => {
+                curAz = (curAz + p.a) % 360;
